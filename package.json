@@ -1,6 +1,6 @@
 {
   "name": "@trackwire/google-analytics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Google Analytics and Google Tag Manager driver for @trackwire/core.",
   "license": "MIT",
   "type": "module",
