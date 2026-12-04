@@ -103,6 +103,35 @@ describe('GoogleAnalyticsDriver', () => {
     ]);
   });
 
+  it('sends catalog events without a recommended event under their own name', () => {
+    const { tracker } = makeTracker();
+    const gtag = spyGtag();
+
+    tracker.dispatch('content.rate', { contentType: 'event', id: 7, rating: 5 });
+    tracker.dispatch('file.download', { fileName: 'ticket.pdf' });
+    tracker.dispatch('group.join', { id: 3 });
+    tracker.dispatch('item_list.view', { listName: 'Weekend', items: commerce.items });
+    tracker.dispatch('item.select', { id: 12, listName: 'Weekend' });
+    tracker.dispatch('promotion.view', { id: 'summer-1', name: 'Summer' });
+    tracker.dispatch('order.refund', { value: 300, transactionId: 'order-1' });
+    tracker.dispatch('lead.submit');
+    tracker.dispatch('subscription.begin', { value: 90 });
+    tracker.dispatch('contact.begin', { method: 'phone' });
+
+    expect(gtag.mock.calls).toEqual([
+      ['event', 'content_rate', { app_platform: 'web', content_id: 7, content_type: 'event', rating: 5 }],
+      ['event', 'file_download', { app_platform: 'web', file_name: 'ticket.pdf' }],
+      ['event', 'join_group', { app_platform: 'web', content_id: 3, group_id: '3' }],
+      ['event', 'view_item_list', { app_platform: 'web', items: gaItems, item_list_name: 'Weekend' }],
+      ['event', 'select_item', { app_platform: 'web', content_id: 12, item_list_name: 'Weekend', items: [{ item_id: '12' }] }],
+      ['event', 'view_promotion', { app_platform: 'web', content_id: 'summer-1', promotion_id: 'summer-1', promotion_name: 'Summer' }],
+      ['event', 'refund', { app_platform: 'web', currency: 'TRY', value: 300, transaction_id: 'order-1' }],
+      ['event', 'generate_lead', { app_platform: 'web' }],
+      ['event', 'subscription_begin', { app_platform: 'web', currency: 'TRY', value: 90 }],
+      ['event', 'contact_begin', { app_platform: 'web', method: 'phone' }],
+    ]);
+  });
+
   it('sends custom events under their own name', () => {
     const { tracker } = makeTracker();
     const gtag = spyGtag();
