@@ -1,5 +1,11 @@
 # @trackwire/google-analytics
 
+## 0.2.1
+
+### Patch Changes
+
+- f83c661: Show the TrackWire logo and package badges in the README.
+
 ## 0.2.0
 
 ### Minor Changes
